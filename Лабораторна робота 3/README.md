@@ -246,13 +246,55 @@ connect=0.000000 total=5.002612 code=000
 Вивід кроків 4.1 і 4.2:
 
 ```text
+[1] 364
+connected from port 48536; waiting 0.5 s before reading
+recv #1: 23 bytes: 1:OSCAR;2:HOTEL;3:ALFA;
+connection closed by server; recv() calls with data: 1
+[1]+  Exit 124                timeout 4 tcpdump -ni eth0 -S 'host 10.53.0.80 and tcp port 9000 and tcp[tcpflags] & tcp-push != 0' > t4.txt 2> /dev/null
+11:49:10.896603 IP 10.53.0.80.9000 > 10.53.1.1.48536: Flags [P.], seq 1830769960:1830769968, ack 3713728693, win 510, length 8
+11:49:10.916850 IP 10.53.0.80.9000 > 10.53.1.1.48536: Flags [P.], seq 1830769968:1830769976, ack 3713728693, win 510, length 8
+11:49:10.936995 IP 10.53.0.80.9000 > 10.53.1.1.48536: Flags [P.], seq 1830769976:1830769983, ack 3713728693, win 510, length 7
 
+[1] 369
+sent 1 datagram from port 56973; waiting 0.5 s before reading
+recvfrom #1: 8 bytes: 1:OSCAR;
+recvfrom #2: 8 bytes: 2:HOTEL;
+recvfrom #3: 7 bytes: 3:ALFA;
+no more datagrams for 2 s; recvfrom() calls with data: 3
+[1]+  Exit 124                timeout 4 tcpdump -ni eth0 'host 10.53.0.80 and udp port 9000' > t4u.txt 2> /dev/null
+11:49:14.871310 IP 10.53.1.1.56973 > 10.53.0.80.9000: UDP, length 5
+11:49:14.871495 IP 10.53.0.80.9000 > 10.53.1.1.56973: UDP, length 8
+11:49:14.871512 IP 10.53.0.80.9000 > 10.53.1.1.56973: UDP, length 8
+11:49:14.871520 IP 10.53.0.80.9000 > 10.53.1.1.56973: UDP, length 7
 ```
 
 Вивід кроків 4.3 і 4.4:
 
 ```text
-
+1] 374
+[1]+  Exit 127                root@s21:/lab/work# timeout 5 tcpdump -ni eth0 '(dst host 10.53.0.53 and dst port 53) or (src host 10.53.0.53 and src port 53)' > t4d.txt 2> /dev/null
+10.53.0.80
+10.53.0.80
+TCP: 0  UDP: 0
+[1] 386
+;; communications error to 10.53.0.80#5399: connection refused
+;; communications error to 10.53.0.80#5399: connection refused
+;; communications error to 10.53.0.80#5399: connection refused
+;; no servers could be reached
+;; communications error to 10.53.0.80#5398: timed out
+;; communications error to 10.53.0.80#5398: timed out
+;; communications error to 10.53.0.80#5398: timed out
+;; no servers could be reached
+[1]+  Exit 124                timeout 8 tcpdump -ni eth0 -ttt 'host 10.53.0.80 and (udp portrange 5398-5399 or icmp)' > t4i.txt 2> /dev/null
+ 00:00:00.000000 IP 10.53.1.1.46723 > 10.53.0.80.5399: UDP, length 52
+ 00:00:00.000057 IP 10.53.0.80 > 10.53.1.1: ICMP 10.53.0.80 udp port 5399 unreachable, length 88
+ 00:00:00.040207 IP 10.53.1.1.37227 > 10.53.0.80.5399: UDP, length 52
+ 00:00:00.000066 IP 10.53.0.80 > 10.53.1.1: ICMP 10.53.0.80 udp port 5399 unreachable, length 88
+ 00:00:00.040160 IP 10.53.1.1.53367 > 10.53.0.80.5399: UDP, length 52
+ 00:00:00.000053 IP 10.53.0.80 > 10.53.1.1: ICMP 10.53.0.80 udp port 5399 unreachable, length 88
+ 00:00:00.059165 IP 10.53.1.1.38867 > 10.53.0.80.5398: UDP, length 52
+ 00:00:01.001217 IP 10.53.1.1.40590 > 10.53.0.80.5398: UDP, length 52
+ 00:00:01.001204 IP 10.53.1.1.41569 > 10.53.0.80.5398: UDP, length 52
 ```
 
 | Показник | TCP | UDP |
