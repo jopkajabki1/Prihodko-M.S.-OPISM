@@ -373,13 +373,103 @@ iperf Done.
 Вивід кроку 6.1:
 
 ```text
+ Sent 857978005 bytes 571658 pkt (dropped 0, overlimits 0 requeues 0) 
+[1] 512
+[1]+  Done                    ( for i in $(seq 10);
+do
+    tcp-info $IPERF_PORT; sleep 1;
+done > t6cwnd.txt )
+ Sent 1804327337 bytes 1196919 pkt (dropped 0, overlimits 0 requeues 0) 
+Connecting to host srv.s21.lab, port 5201
+[  5] local 10.53.1.1 port 43200 connected to 10.53.0.80 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  55.1 MBytes   462 Mbits/sec    0   7.97 MBytes       
+[  5]   1.00-2.00   sec  92.8 MBytes   778 Mbits/sec    0   7.97 MBytes       
+[  5]   2.00-3.00   sec  88.1 MBytes   739 Mbits/sec    0   7.97 MBytes       
+[  5]   3.00-4.00   sec  89.6 MBytes   752 Mbits/sec    0   8.03 MBytes       
+[  5]   4.00-5.00   sec  84.4 MBytes   708 Mbits/sec    0   8.03 MBytes       
+[  5]   5.00-6.00   sec  93.2 MBytes   782 Mbits/sec    0   8.03 MBytes       
+[  5]   6.00-7.00   sec  88.8 MBytes   744 Mbits/sec    0   8.03 MBytes       
+[  5]   7.00-8.00   sec  90.0 MBytes   755 Mbits/sec    0   8.03 MBytes       
+[  5]   8.00-9.00   sec  89.4 MBytes   750 Mbits/sec    0   8.03 MBytes       
+[  5]   9.00-10.00  sec  91.8 MBytes   769 Mbits/sec    0   8.03 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec   863 MBytes   724 Mbits/sec    0             sender
+[  5]   0.00-10.04  sec   863 MBytes   721 Mbits/sec                  receiver
 
+iperf Done.
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.123/0.088 cwnd:5768 bytes_acked:24429118 rwnd_limited:395ms(54.6%) snd_wnd:4569856
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.193/0.178 cwnd:5768 bytes_acked:120388454 rwnd_limited:885ms(51.0%) sndbuf_limited:17ms(1.0%) snd_wnd:3767424
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.162/0.116 cwnd:5768 bytes_acked:218233326 rwnd_limited:1147ms(41.8%) sndbuf_limited:21ms(0.8%) snd_wnd:3021696
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.123/0.07 cwnd:5813 bytes_acked:312424390 rwnd_limited:1530ms(40.8%) sndbuf_limited:27ms(0.7%) snd_wnd:4163584
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.139/0.188 cwnd:5813 bytes_acked:403216902 rwnd_limited:1983ms(41.6%) sndbuf_limited:80ms(1.7%) snd_wnd:3787520
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.124/0.105 cwnd:5813 bytes_acked:500355182 rwnd_limited:2334ms(40.4%) sndbuf_limited:86ms(1.5%) snd_wnd:4626432
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.063/0.033 cwnd:5813 bytes_acked:590865774 rwnd_limited:2606ms(38.4%) sndbuf_limited:129ms(1.9%) snd_wnd:4624000
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.088/0.011 cwnd:5813 bytes_acked:687471534 rwnd_limited:3064ms(39.3%) sndbuf_limited:187ms(2.4%) snd_wnd:4225664
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:43200 -> 10.53.0.80:5201 cubic  rtt:40.094/0.061 cwnd:5813 bytes_acked:783436782 rwnd_limited:3410ms(38.7%) sndbuf_limited:197ms(2.2%) snd_wnd:4603392
+10.53.1.1:43196 -> 10.53.0.80:5201 cubic  rtt:40.118/11.315 cwnd:10 bytes_acked:187 snd_wnd:65024
 ```
 
 Вивід кроку 6.2:
 
 ```text
+qdisc netem 8001: root refcnt 3 limit 1000  loss 0.5%
+ Sent 1804329894 bytes 1196943 pkt (dropped 0, overlimits 0 requeues 0) 
+ Sent 1804329894 bytes 1196943 pkt (dropped 0, overlimits 0 requeues 0) 
+[1] 656
+[1]+  Done                    ( for i in $(seq 10);
+do
+    tcp-info $IPERF_PORT; sleep 1;
+done > t6bcwnd.txt )
+ Sent 1846309738 bytes 1224703 pkt (dropped 26, overlimits 0 requeues 0) 
+Connecting to host srv.s21.lab, port 5201
+[  5] local 10.53.1.1 port 49996 connected to 10.53.0.80 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  26.6 MBytes   223 Mbits/sec   97    646 KBytes       
+[  5]   1.00-2.00   sec  7.38 MBytes  61.9 Mbits/sec   38    122 KBytes       
+[  5]   2.00-3.00   sec  1.38 MBytes  11.5 Mbits/sec    8   49.5 KBytes       
+[  5]   3.00-4.00   sec  1.38 MBytes  11.5 Mbits/sec    2   48.1 KBytes       
+[  5]   4.00-5.00   sec  1.38 MBytes  11.5 Mbits/sec    6   25.5 KBytes       
+[  5]   5.00-6.00   sec  0.00 Bytes  0.00 bits/sec    0   43.8 KBytes       
+[  5]   6.00-7.00   sec  1.38 MBytes  11.5 Mbits/sec    4   32.5 KBytes       
+[  5]   7.00-8.00   sec  1.38 MBytes  11.5 Mbits/sec    4   25.5 KBytes       
+[  5]   8.00-9.00   sec  0.00 Bytes  0.00 bits/sec    4   26.9 KBytes       
+[  5]   9.00-10.00  sec  0.00 Bytes  0.00 bits/sec    4   24.0 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  40.9 MBytes  34.3 Mbits/sec  167             sender
+[  5]   0.00-10.04  sec  38.2 MBytes  32.0 Mbits/sec                  receiver
 
+iperf Done.
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.126/0.053 cwnd:922 ssthresh:915 bytes_acked:16185510 rwnd_limited:161ms(21.1%) snd_wnd:4480512
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.193/0.284 cwnd:152 ssthresh:117 bytes_acked:30695918 rwnd_limited:161ms(9.1%) snd_wnd:4699520
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.043/0.025 cwnd:47 ssthresh:42 bytes_acked:33305214 rwnd_limited:161ms(5.8%) snd_wnd:4715776
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.089/0.059 cwnd:46 ssthresh:34 bytes_acked:34753214 rwnd_limited:161ms(4.2%) snd_wnd:4718592
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:42.675/5.153 cwnd:22 ssthresh:21 bytes_acked:35859486 rwnd_limited:161ms(3.4%) snd_wnd:4718592
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.086/0.028 cwnd:29 ssthresh:16 bytes_acked:36638510 rwnd_limited:161ms(2.8%) snd_wnd:4718592
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.194/0.295 cwnd:21 ssthresh:21 bytes_acked:37747678 rwnd_limited:161ms(2.4%) snd_wnd:4712832
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:40.377/0.431 cwnd:16 ssthresh:16 bytes_acked:38701910 rwnd_limited:161ms(2.1%) snd_wnd:4704256
+10.53.1.1:49980 -> 10.53.0.80:5201 cubic  rtt:40.069/11.285 cwnd:10 bytes_acked:187 snd_wnd:65024
+10.53.1.1:49996 -> 10.53.0.80:5201 cubic  rtt:41.142/2.015 cwnd:17 ssthresh:10 bytes_acked:39253598 rwnd_limited:161ms(1.8%) snd_wnd:4718592
+qdisc netem 8001: root refcnt 3 limit 1000 
+ Sent 1846309738 bytes 1224703 pkt (dropped 26, overlimits 0 requeues 0) 
 ```
 
 | Показник | 6.1 (без втрат) | 6.2 (втрати `<L>`) |
