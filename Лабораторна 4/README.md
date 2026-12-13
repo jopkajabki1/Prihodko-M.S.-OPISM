@@ -21,21 +21,67 @@
 
 | Параметр | Значення |
 |---|---|
-| `srv` | |
-| `vpn` | |
-| Корпоративна мережа | |
-| `intra` | |
-| Службова адреса стенда | |
-| T1 … T6 | |
+| `srv` | `198.51.100.107` |
+| `vpn` | `192.168.145.9` |
+| Корпоративна мережа | 172.26.0.0/16` |
+| `intra` | `172.26.48.96` |
+| Службова адреса стенда | `192.168.145.30` |
+| T1 … T6 | T1 `198.51.100.158`, T2 `198.51.100.87`, T3 `192.0.2.105`, T4 `198.51.100.19`, T5 `198.51.100.131`, T6 `198.51.100.185` |
 
 <!-- Якщо стенд перезапускався під час роботи, вказати, після якого завдання. -->
 
 ## Завдання 1. Власна адреса і таблиця маршрутів
 
-Вивід кроків 1.1, 1.3 і 1.4:
+Вивід кроку 1.1:
 
 ```text
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if13        UP             192.168.145.2/27 
+default via 192.168.145.1 dev eth0 
+192.168.145.0/27 dev eth0 proto kernel scope link src 192.168.145.2
 
+```
+
+Вивід кроку 1.3:
+
+```text
+192.168.145.9 dev eth0 src 192.168.145.2 uid 0 
+    cache 
+198.51.100.107 via 192.168.145.1 dev eth0 src 192.168.145.2 uid 0 
+    cache 
+172.26.48.96 via 192.168.145.1 dev eth0 src 192.168.145.2 uid 0 
+    cache 
+PING 192.168.145.9 (192.168.145.9) 56(84) bytes of data.
+64 bytes from 192.168.145.9: icmp_seq=1 ttl=64 time=0.070 ms
+64 bytes from 192.168.145.9: icmp_seq=2 ttl=64 time=0.087 ms
+
+--- 192.168.145.9 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1023ms
+rtt min/avg/max/mdev = 0.070/0.078/0.087/0.008 ms
+PING 198.51.100.107 (198.51.100.107) 56(84) bytes of data.
+64 bytes from 198.51.100.107: icmp_seq=1 ttl=62 time=0.122 ms
+64 bytes from 198.51.100.107: icmp_seq=2 ttl=62 time=0.122 ms
+
+--- 198.51.100.107 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1021ms
+rtt min/avg/max/mdev = 0.122/0.122/0.122/0.000 msv
+```
+
+Вивід кроку 1.4:
+
+```text
+lo               UNKNOWN        127.0.0.1/8 
+lan0@if16        UP             192.168.145.1/27 
+wan0@if17        UP             100.80.194.234/29 
+default via 100.80.194.233 dev wan0 
+100.80.194.232/29 dev wan0 proto kernel scope link src 100.80.194.234 
+192.168.145.0/27 dev lan0 proto kernel scope link src 192.168.145.1 
+lo               UNKNOWN        127.0.0.1/8 
+dc0@if14         UP             198.51.100.1/24 
+cust0@if15       UP             100.80.194.233/29 
+100.80.194.232/29 dev cust0 proto kernel scope link src 100.80.194.233 
+192.0.2.0/24 via 198.51.100.107 dev dc0 
+198.51.100.0/24 dev dc0 proto kernel scope link src 198.51.100.1 
 ```
 
 Розрахунок для власної адреси (крок 1.2), хід розрахунку:
