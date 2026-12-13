@@ -358,12 +358,12 @@ code=000 total=5.002330
 
 | Адреса | Результат `ping` | Помилка `curl` і `total` | Останній крок `traceroute` | Хто надіслав ICMP | Спосіб поведінки |
 |---|---|---|---|---|---|
-| T1 | 198.51.100.158 | 0 received, +3 errors | `Couldn't connect to server`, `total=0.000176` | `100.80.194.233  0.033 ms !X` | 100.80.194.233 |
-| T2 | 198.51.100.87 | 0 received, +3 errors | `Couldn't connect to server`, `total=3.065111` | `100.80.194.233  0.038 ms` | 100.80.194.233 |
-| T3 | 192.0.2.105 | 0 received, +3 errors | `Couldn't connect to server`, `total=0.000286` | `100.80.194.233  0.033 ms` | 100.80.194.233 |
-| T4 | 198.51.100.19 | 0 received | `code=200 total=0.000756` | `198.51.100.19  0.025 ms` | - |
-| T5 | 198.51.100.131 | 3 received | `code=200 total=0.000761` | `198.51.100.131  0.027 ms` | - |
-| T6 | 198.51.100.185 | 0 received | `Timeout was reached`, `total=5.002330` | `100.80.194.233  0.030 ms` | - |
+| T1 | 0 received, +3 errors | `Couldn't connect to server`, `total=0.000176` | `100.80.194.233  0.033 ms !X` | isp | відхилено з ICMP |
+| T2 | 0 received, +3 errors | `Couldn't connect to server`, `total=3.065111` | `100.80.194.233  0.038 ms` | isp | вузла немає в мережі |
+| T3 | 0 received, +3 errors | `Couldn't connect to server`, `total=0.000286` | `100.80.194.233  0.033 ms` | isp | петля маршрутизації |
+| T4 | 0 received | `code=200 total=0.000756` | `198.51.100.19  0.025 ms` | - | працює, не відповідає на ping |
+| T5 | 3 received | `code=200 total=0.000761` | `198.51.100.131  0.027 ms` | - | просто працює |
+| T6 | 0 received | `Timeout was reached`, `total=5.002330` | `100.80.194.233  0.030 ms` | - | тихо дропається |
 
 Маршрут, що спричиняє петлю (рядок з `lg … route`): 192.0.2.0/24 via 198.51.100.107 dev dc0
 
